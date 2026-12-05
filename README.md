@@ -2,6 +2,10 @@
 
 An interactive Morse code tree visualizer and decoder built with React and Vite. Tap or hold the **Spacebar** to navigate the Morse code decision tree in real time, watch the corresponding letter light up on the board, and build text in the output panel.
 
+## Preview
+
+![MorseKode App Screenshot](./public/images/image.png)
+
 ## Features
 
 - **Visual Morse Code Tree:** 8×8 interactive grid (`A`–`Z` + `START`) with dot (circle) and dash (bar) indicator bulbs that highlight your current position in the tree.
@@ -31,6 +35,8 @@ An interactive Morse code tree visualizer and decoder built with React and Vite.
 
 ```text
 ├── public/
+│   ├── images/
+│   │   └── image.png
 │   └── favicon.svg
 ├── src/
 │   ├── components/
