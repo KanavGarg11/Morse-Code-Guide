@@ -1,0 +1,18 @@
+.frame
+{
+    display : flex ;
+    align-items : center ;
+    justify-content : center ;
+    border : 5px solid black ;
+    width : 900px ;
+    height : 100px ;
+    margin : 20px ;
+    background : rgb(181, 255, 181) ;
+    gap : 100px ;
+}
+
+.letter
+{
+    font-weight : bold ;
+    font-size : 30px ;
+}

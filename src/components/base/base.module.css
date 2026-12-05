@@ -1,0 +1,86 @@
+.base
+{
+    height : 600px ;
+    width : 600px ;
+    background : rgb(130, 176, 255) ;
+    border : 5px solid black ;
+    display : flex ;
+    flex-direction : column ;
+    align-items : center ;
+    justify-content : center ;
+}
+
+.row
+{
+    display : flex ;
+    align-items : center ;
+    justify-content : center ;
+}
+
+.cell
+{
+    height : 75px ;
+    width : 75px ;
+    display : flex ;
+    flex-direction : column ;
+    align-items : center ;
+    justify-content : center ;
+    z-index : 0 ;
+    position : relative ;
+}
+
+.cell > :not(.up):not(.down):not(.left):not(.right) {
+    z-index: 10;
+}
+
+.cell > span
+{
+    font-size : 25px ;
+}
+
+
+.up
+{
+    position : absolute ;
+    z-index : 5 ;
+    color : white ;
+    height : 48px ;
+    top : 0px ;
+    background : rgb(255, 185, 255) ;
+    width : 8px ;
+}
+
+.down
+{
+    position : absolute ;
+    z-index : 6 ;
+    color : white ;
+    background : rgb(255, 185, 255) ;
+    height : 28px ;
+    bottom : 0px ;
+    width : 8px ;
+}
+
+.left
+{
+    position : absolute ;
+    z-index : 7 ;
+    color : white ;
+    background : rgb(255, 185, 255) ;
+    width : 38px ;
+    left : 0px ;
+    height : 8px ;
+    top : 48px ;
+}
+
+.right
+{
+    position : absolute ;
+    z-index : 8 ;
+    color : white ;
+    background : rgb(255, 185, 255) ;
+    width : 38px ;
+    right : 0px ;
+    height : 8px ;
+    top : 48px ;
+}
