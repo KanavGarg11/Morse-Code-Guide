@@ -1,16 +1,71 @@
-# React + Vite
+# MorseKode
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive Morse code tree visualizer and decoder built with React and Vite. Tap or hold the **Spacebar** to navigate the Morse code decision tree in real time, watch the corresponding letter light up on the board, and build text in the output panel.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Visual Morse Code Tree:** 8×8 interactive grid (`A`–`Z` + `START`) with dot (circle) and dash (bar) indicator bulbs that highlight your current position in the tree.
+- **Spacebar Input Timing:**
+  - **Dot (`.`):** Press and release `Space` in under `200 ms`.
+  - **Dash (`_`):** Hold `Space` for `200 ms` or longer before releasing.
+  - **Auto-Commit:** After `1000 ms` (`1s`) of inactivity, the active letter is appended to the output and the board resets to `START`.
+- **Live Input Indicator:** Bottom display bar shows active key-press state via a bulb alongside the latest symbol (`.`, `_`, or `#` when idle).
+- **Output Panel:** Read-only text area displaying decoded characters with a **CLEAR** button to reset the output.
 
-## React Compiler
+## How to Use
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Start the app and keep the browser window focused.
+2. Press **Spacebar** (`< 200 ms` for `.`, `>= 200 ms` for `_`) to step from `START` to any letter (`A`–`Z`).
+   - Example: short press (`.`) → `E`, followed by long press (`_`) → `A`.
+3. Pause for **1 second** after your final press for that letter to commit it to the **OUTPUT** box.
+4. Click **CLEAR** at any time to empty the output box.
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **React** (`^19.3.1`)
+- **Vite** (`^8.4.0`)
+- **CSS Modules** for component-scoped styling
+- **ESLint** (`^10.15.0`)
+
+## Project Structure
+
+```text
+├── public/
+│   └── favicon.svg
+├── src/
+│   ├── components/
+│   │   ├── base/          # Morse code tree grid (base.jsx, base.module.css)
+│   │   ├── bulb/          # Dot/dash indicator bulb (bulb.jsx, bulb.module.css)
+│   │   ├── display/       # Live press & symbol indicator (display.jsx, display.module.css)
+│   │   └── output/        # Decoded text area & CLEAR button (output.jsx, output.module.css)
+│   ├── App.jsx            # Spacebar listener, timing logic, and Morse transitions
+│   ├── App.css
+│   └── main.jsx
+├── index.html
+├── package.json
+└── vite.config.js
+```
+
+## Getting Started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) (with `npm`)
+
+### Installation & Local Development
+
+```bash
+git clone https://github.com/KanavGarg11/Morse-Code-Guide.git
+cd Morse-Code-Guide
+npm install
+npm run dev
+```
+
+### Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Build the production bundle into `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint across the project |
